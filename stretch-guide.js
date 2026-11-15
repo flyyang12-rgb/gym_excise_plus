@@ -291,14 +291,14 @@
   const workoutWarmupPlans = {
     push: ["chest-opening", "shoulder-rotation", "wrist-circles"],
     pull: ["standing-archer", "shoulder-rotation", "wrist-circles"],
-    legs: ["leg-squat", "leg-curl", "ankle-circles"],
-    shoulder: ["chest-opening", "shoulder-rotation", "standing-archer"],
-    fullbody: ["alternating-lunge", "chest-opening", "standing-archer"],
-    matFlow1: ["alternating-lunge", "leg-curl", "ankle-circles"],
-    matFlow2: ["standing-archer", "leg-squat", "pelvic-tilt"],
+    legs: ["ankle-circles", "leg-squat", "leg-curl"],
+    shoulder: ["chest-opening", "standing-archer", "shoulder-rotation"],
+    fullbody: ["leg-squat", "chest-opening", "standing-archer"],
+    matFlow1: ["ankle-circles", "leg-squat", "leg-curl"],
+    matFlow2: ["pelvic-tilt", "standing-archer", "wrist-circles"],
     matFlow3: ["chest-opening", "shoulder-rotation", "ankle-circles"],
-    matFlow4: ["alternating-lunge", "leg-curl", "calf-raise"],
-    matFlow5: ["leg-curl", "pelvic-tilt"],
+    matFlow4: ["ankle-circles", "leg-curl", "calf-raise"],
+    matFlow5: ["ankle-circles", "pelvic-tilt"],
   };
 
   function getWorkoutWarmups(workout = {}, options = {}) {
@@ -311,11 +311,11 @@
 
   // 每套计划挑选当天重点部位的 2–3 项，避免有氧叠加后展开整套动作库。
   const workoutStretchPlans = {
-    push: ["chest", "triceps", "forearm"],
+    push: ["chest", "triceps", "shoulder"],
     pull: ["back", "lats", "forearm"],
-    legs: ["quads", "hamstrings", "hipFlexor"],
-    shoulder: ["shoulder", "triceps", "chestFront"],
-    fullbody: ["chestFront", "lats", "quads"],
+    legs: ["quads", "hamstrings", "glutes"],
+    shoulder: ["shoulder", "triceps", "back"],
+    fullbody: ["chest", "back", "quads"],
     matFlow1: ["quads", "hamstrings", "calves"],
     matFlow2: ["triceps", "forearm", "calves"],
     matFlow3: ["chestFront", "back", "calves"],
@@ -327,7 +327,7 @@
   const rules = [
     { match: /俯卧撑|卧推|推胸|哑铃飞鸟|夹胸|绳索飞鸟/, ids: ["chest", "shoulder"] },
     { match: /下拉|划船|直臂下压/, ids: ["back", "lats"] },
-    { match: /推肩|侧平举|俯身飞鸟|肩部触碰|平板支撑交替抬手/, ids: ["shoulder"] },
+    { match: /推肩|侧平举|俯身飞鸟|坐姿哑铃反向飞鸟|单臂扶凳反向飞鸟|肩部触碰|平板支撑交替抬手/, ids: ["shoulder"] },
     { match: /绳索下压|三头/, ids: ["triceps"] },
     { match: /弯举|屈腕|握力/, ids: ["forearm"] },
     { match: /深蹲|箭步蹲|弓步蹲|伸腿|屈膝/, ids: ["quads", "hamstrings", "hipFlexor"] },

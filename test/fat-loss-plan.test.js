@@ -103,6 +103,48 @@ test("warmups and post-workout stretches cover every training day with two or th
   }
 });
 
+test("active workouts require no floor exercises and supported knee raise has local media", () => {
+  const { run } = loadPageLogic();
+  for (const goal of ["muscleGain", "fatLoss"]) {
+    for (const frequency of [3, 4, 5]) {
+      const plan = JSON.parse(run(`JSON.stringify(getPlanByFrequency(${frequency}, "${goal}"))`));
+      for (const day of plan) {
+        for (const exercise of day.exercises) {
+          assert.doesNotMatch(exercise.name, /平板支撑|俯卧撑|仰卧卷腹|核心收尾/);
+          assert.doesNotMatch([exercise.stance, exercise.grip, exercise.firstMove].join(" "), /躺地|平躺|撑地|前臂撑地/);
+          const guide = ExerciseGuides.getExerciseGuide(exercise, { mediaEnabled: true });
+          assert.doesNotMatch(guide.steps.join(" "), /仰卧屈膝|前臂撑地|双手撑地|手掌撑地|双膝落垫|垫面/);
+        }
+      }
+    }
+  }
+  const push = JSON.parse(run('JSON.stringify(getPlanByFrequency(4, "muscleGain").find(day => day.key === "push"))'));
+  const legs = JSON.parse(run('JSON.stringify(getPlanByFrequency(4, "muscleGain").find(day => day.key === "legs"))'));
+  const fullbody = JSON.parse(run('JSON.stringify(getPlanByFrequency(5, "muscleGain").find(day => day.key === "fullbody"))'));
+  assert.equal(push.exercises.at(-1).name, "器械支撑举膝");
+  assert.equal(legs.exercises.at(-1).name, "器械支撑举膝");
+  assert.equal(fullbody.exercises[1].name, "坐姿器械推胸");
+  assert.equal(ExerciseGuides.getExerciseGuide(push.exercises.at(-1), { mediaEnabled: true }).media.src, "exercise-media/0826-ZNgOYQU.gif");
+});
+
+test("machine replacements read old check-ins while explicit new choices take priority", () => {
+  const { run } = loadPageLogic();
+  for (const [dayId, oldName, newName] of [
+    ["周一-push-0", "核心收尾", "器械支撑举膝"],
+    ["周四-legs-2", "卷腹 / 平板支撑", "器械支撑举膝"],
+  ]) {
+    run(`state.goal = "muscleGain"; state.trainDaysPerWeek = 4; activeDayId = "${dayId}"; progressStore[todayKey()] = { [activeDayId]: { "${oldName}": true } };`);
+    assert.equal(run(`getExerciseProgressMap(getActiveWorkout())["${newName}"]`), true);
+    run(`setExerciseCompleted(activeDayId, "${newName}", false)`);
+    assert.equal(run(`getExerciseProgressMap(getActiveWorkout())["${newName}"]`), false);
+    assert.equal(run(`progressStore[todayKey()][activeDayId]["${oldName}"]`), true);
+  }
+  run('state.trainDaysPerWeek = 5; activeDayId = "周六-fullbody-4"; progressStore[todayKey()] = { [activeDayId]: { "俯卧撑或器械推胸": true } };');
+  assert.equal(run('getExerciseProgressMap(getActiveWorkout())["坐姿器械推胸"]'), true);
+  run('state.trainDaysPerWeek = 4; activeDayId = "周一-push-0"; progressStore[todayKey()] = { [activeDayId]: { "坐姿器械卷腹": true } };');
+  assert.equal(run('getExerciseProgressMap(getActiveWorkout())["器械支撑举膝"]'), true);
+});
+
 test("stretch module replaces the removed diet route and renders the selected workout guides", () => {
   const { run } = loadPageLogic({ StretchGuide });
   run(`activeDayId = "周一-push-0"; updateBackToTopButton = () => {};
@@ -126,7 +168,7 @@ test("warmup and post-workout blocks show together and both follow the selected 
   for (const [id, expected] of [
     ["周一-push-0", ["动态扩胸", "轻哑铃肩外旋", "手腕绕环"]],
     ["周二-pull-1", ["站姿弓箭转体", "轻哑铃肩外旋", "手腕绕环"]],
-    ["周四-legs-2", ["徒手小幅蹲起", "站姿单腿屈膝", "扶稳踝绕环"]],
+    ["周四-legs-2", ["扶稳踝绕环", "徒手小幅蹲起", "站姿单腿屈膝"]],
   ]) {
     run(`activeDayId = "${id}"; renderStretchPage()`);
     const titles = JSON.parse(run('JSON.stringify([...elements.warmupList.innerHTML.matchAll(/<h3>([^<]+)/g)].map(match => match[1]))'));
@@ -252,10 +294,10 @@ test("page and popup show the same two or three stretches for the selected train
     elements.stretchList = { innerHTML: "", querySelectorAll: () => [] };
     elements.stretchPageContext = {}; elements.stretchPageSummary = {}; elements.stretchSummary = {};`);
   for (const [dayId, expected] of [
-    ["周一-push-0", ["扶凳开胸拉伸", "头顶屈肘拉伸", "侧向屈腕拉伸"]],
+    ["周一-push-0", ["扶凳开胸拉伸", "头顶屈肘拉伸", "横抱臂拉伸"]],
     ["周二-pull-1", ["站姿前伸拉背", "站姿侧腰拉伸", "侧向屈腕拉伸"]],
-    ["周四-legs-2", ["毛巾辅助腿前侧拉伸", "坐姿腿后侧拉伸", "站姿弓步髋前拉伸"]],
-    ["周六-shoulder-3", ["横抱臂拉伸", "头顶屈肘拉伸", "胸前交臂拉伸"]],
+    ["周四-legs-2", ["毛巾辅助腿前侧拉伸", "坐姿腿后侧拉伸", "坐姿搭腿拉臀"]],
+    ["周六-shoulder-3", ["横抱臂拉伸", "头顶屈肘拉伸", "站姿前伸拉背"]],
   ]) {
     run(`activeDayId = "${dayId}"; renderStretchPage(); stretchWorkout = getActiveWorkout(); renderStretchList();`);
     const titles = JSON.parse(run('JSON.stringify([...elements.stretchList.innerHTML.matchAll(/<h3>([^<]+)/g)].map(match => match[1]))'));
@@ -345,7 +387,7 @@ test("stretch carousel keeps text and mnemonics with media disabled and details 
   const { run } = loadPageLogic({ StretchGuide });
   const html = run('renderStretchCards(window.StretchGuide.getWorkoutStretches({ key: "legs" }), { carousel: true })');
   assert.match(html, /扶稳套脚，膝朝下，腰不顶/);
-  assert.match(html, /不要跪地、弓步过深/);
+  assert.match(html, /不要压膝或追求弯腰幅度/);
   assert.equal((html.match(/class="stretch-slide"/g) || []).length, 3);
   assert.equal((html.match(/每侧 30 秒/g) || []).length, 3);
   assert.doesNotMatch(html, /<video|<img|<details[^>]*\sopen/);
@@ -802,6 +844,25 @@ test("renamed dumbbell fly keeps old completion and explicit cancellation takes 
   assert.equal(run("countCompletedExercises(getActiveWorkout()).completed"), 1);
   run('activeDayId = "周二-pull-1";');
   assert.equal(run('getExerciseProgressMap(getActiveWorkout())["哑铃飞鸟"]'), undefined);
+});
+
+test("Saturday's supported reverse fly uses the bench and keeps prior completion", () => {
+  const { run } = loadPageLogic();
+  for (const frequency of [4, 5]) {
+    const plan = JSON.parse(run(`JSON.stringify(getPlanByFrequency(${frequency}, "muscleGain"))`));
+    const shoulder = plan.find(day => day.key === "shoulder");
+    const fly = shoulder.exercises.find(exercise => exercise.name === "单臂扶凳反向飞鸟");
+    assert.equal(fly.equipment, "bench");
+    assert.equal(fly.extraEquipment, "dumbbell");
+    assert.match(fly.sets, /每侧/);
+  }
+  run('state.goal = "muscleGain"; activeDayId = "周六-shoulder-3"; progressStore[todayKey()] = { [activeDayId]: { "俯身飞鸟": true } };');
+  assert.equal(run('getExerciseProgressMap(getActiveWorkout())["单臂扶凳反向飞鸟"]'), true);
+  run('setExerciseCompleted(activeDayId, "单臂扶凳反向飞鸟", false)');
+  assert.equal(run('getExerciseProgressMap(getActiveWorkout())["单臂扶凳反向飞鸟"]'), false);
+  assert.equal(run('progressStore[todayKey()][activeDayId]["俯身飞鸟"]'), true);
+  run('delete progressStore[todayKey()][activeDayId]["单臂扶凳反向飞鸟"]; progressStore[todayKey()][activeDayId]["坐姿哑铃反向飞鸟"] = true;');
+  assert.equal(run('getExerciseProgressMap(getActiveWorkout())["单臂扶凳反向飞鸟"]'), true);
 });
 
 test("checking both warmups advances straight to cardio without rest and final completion never wraps", () => {

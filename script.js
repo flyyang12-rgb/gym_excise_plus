@@ -1,7 +1,7 @@
 const STORAGE_KEY = "fitness_helper_progress_v2";
 const TRAINING_NOTES_KEY = "fitness_helper_training_notes_v1";
 const AI_REQUEST_TIMEOUT_MS = 10000;
-const APP_VERSION = "2026.11.10.2";
+const APP_VERSION = "2026.11.15.5";
 const MODAL_EXIT_DURATION_MS = 180;
 const modalCloseTimers = new WeakMap();
 const modalPreviousFocus = new WeakMap();
@@ -62,7 +62,7 @@ const equipmentLibrary = {
   cable: {
     name: "综合训练器",
     image: "images/cable.jpg",
-    useFor: ["坐姿器械推胸", "高位下拉", "坐姿器械伸腿", "绳索直臂下压", "绳索下压"],
+    useFor: ["坐姿器械推胸", "器械支撑举膝", "高位下拉", "坐姿器械伸腿", "绳索直臂下压", "绳索下压"],
     simple: "看到可以拉钢丝绳、可以挂把手的那台大器械，基本就是它。",
     standard: "重量先轻一点，先把动作路线学会。",
   },
@@ -87,13 +87,6 @@ const equipmentLibrary = {
     simple: "不会选重量，就拿你能稳稳做 10 次的轻重量。",
     standard: "慢慢举、慢慢放，比乱甩效果更好。",
   },
-  mat: {
-    name: "瑜伽垫",
-    image: "images/yoga-mat.svg",
-    useFor: ["垫上训练", "核心练习", "拉伸放松"],
-    simple: "用于需要垫子的核心练习和拉伸。站姿热身在平整、防滑的地面上完成即可。",
-    standard: "铺平、踩稳、不打滑，就是合适。",
-  },
 };
 
 const tutorialLinks = {
@@ -107,13 +100,11 @@ const tutorialLinks = {
   "史密斯深蹲": "https://www.xiaohongshu.com/discovery/item/69b7fd9e0000000023015451?source=webshare&xhsshare=pc_web&xsec_token=ABNFQ8AtpwMw5M0RDVNjgmd8okp4kmVG1fxyfhrLltS7c=&xsec_source=pc_share",
   "罗马尼亚硬拉": "https://www.xiaohongshu.com/discovery/item/68ff6461000000000700e4b4?source=webshare&xhsshare=pc_web&xsec_token=ABnv2ymzwIkKlibNru8ESguuKfb6sec0201ZOU2VTlYSI=&xsec_source=pc_share",
   "箭步蹲": "https://www.xiaohongshu.com/discovery/item/687cf1100000000010011f86?source=webshare&xhsshare=pc_web&xsec_token=ABgZnxcMEx0Up474FafHoDZak9FfMRGHE-jIMF1CC0ns4=&xsec_source=pc_share",
-  "卷腹 / 平板支撑": "https://www.xiaohongshu.com/discovery/item/698007e0000000000903966f?source=webshare&xhsshare=pc_web&xsec_token=ABVURntpEOPrbFJWAaBNFU9UIPjehUeSPBvyLgqlsDqgg=&xsec_source=pc_share",
   "哑铃推肩": "https://www.xiaohongshu.com/discovery/item/67680d9f00000000130187b1?source=webshare&xhsshare=pc_web&xsec_token=ABB602x13GKfW3HyzVsTxZPvVgRlPPYyZYuJsFh5nasb8=&xsec_source=pc_share",
   "侧平举": "https://www.xiaohongshu.com/discovery/item/6982c06c000000000b011d0a?source=webshare&xhsshare=pc_web&xsec_token=ABuJV8nbc9R2NKYf0dK-s9_F01eN4Cj9ijvTdwYcIGJAY=&xsec_source=pc_share",
   "俯身飞鸟": "https://www.xiaohongshu.com/discovery/item/697831b5000000002103c7d8?source=webshare&xhsshare=pc_web&xsec_token=ABQFHAX7O0_H-ldx3YRpHP6Ipxg7YE998IMhyf8AfAUkk=&xsec_source=pc_share",
   "二头或三头补强": "https://www.xiaohongshu.com/discovery/item/69d36e5100000000230043e8?source=webshare&xhsshare=pc_web&xsec_token=ABMbvFRFQjX6AImgfXH8wXgTJuMzut1trj8SFBNqGVrxM=&xsec_source=pc_share",
   "哑铃杯式深蹲": "https://www.xiaohongshu.com/discovery/item/684ecd9a000000002301ef1a?source=webshare&xhsshare=pc_web&xsec_token=ABmbalpfjo24GQCfIeZPmhHrs1AaAExfTegqP4OffhUYg=&xsec_source=pc_share",
-  "俯卧撑或器械推胸": "https://www.xiaohongshu.com/discovery/item/67aacd16000000001701fc59?source=webshare&xhsshare=pc_web&xsec_token=ABSldK9m1C5aHXIpbChHOlhJwvLrOmSa-7vYsxfaZPGsI=&xsec_source=pc_share",
   "单车冲刺": "https://www.xiaohongshu.com/discovery/item/6945fec9000000001e0306e0?source=webshare&xhsshare=pc_web&xsec_token=ABj9-m5O9RFUfCz673bU-5YRJorJhWOsO8To0HPhPbtmc=&xsec_source=pc_share",
 };
 
@@ -293,12 +284,13 @@ const workoutLibrary = {
         firstMove: "从胸口附近开始，往下压到手快伸直，再慢慢回到起点。",
       },
       {
-        name: "核心收尾",
-        sets: "2组",
-        note: "做平板支撑或卷腹就行。",
-        stance: "平板支撑时前臂撑地，身体成一条线；卷腹时平躺屈膝。",
-        grip: "平板支撑不需要握器械；卷腹双手轻放头侧，不要硬拽脖子。",
-        firstMove: "平板先收紧肚子再撑起来；卷腹先呼气，再把肩膀带起来。",
+        name: "器械支撑举膝",
+        sets: "2组 x 8-10次",
+        note: "双手握两侧把手撑起身体，再慢慢抬膝；下半身动，上身稳住。",
+        equipment: "cable",
+        stance: "站在两侧把手之间，确认把手稳固；撑起后让双脚自然离地。",
+        grip: "双手分别握稳左右把手，肩膀远离耳朵，手臂稳定支撑。",
+        firstMove: "屈膝把双腿缓慢抬向腹部，再控制着放下，不甩腿。",
       },
     ],
   },
@@ -385,12 +377,13 @@ const workoutLibrary = {
         firstMove: "身体直着往下，不是往前扑，前腿踩稳再站回去。",
       },
       {
-        name: "卷腹 / 平板支撑",
-        sets: "3组",
-        note: "找空地就能做。",
-        stance: "卷腹平躺屈膝；平板支撑前臂撑地。",
-        grip: "不需要握器械，重点是核心收紧。",
-        firstMove: "先把肚子收紧，再开始动作。",
+        name: "器械支撑举膝",
+        sets: "3组 x 8-10次",
+        note: "双手握两侧把手撑起身体，再慢慢抬膝；下半身动，上身稳住。",
+        equipment: "cable",
+        stance: "站在两侧把手之间，确认把手稳固；撑起后让双脚自然离地。",
+        grip: "双手分别握稳左右把手，肩膀远离耳朵，手臂稳定支撑。",
+        firstMove: "屈膝把双腿缓慢抬向腹部，再控制着放下，不甩腿。",
       },
     ],
   },
@@ -422,13 +415,14 @@ const workoutLibrary = {
         firstMove: "把手臂往身体两侧抬到接近肩高，再慢慢放下。",
       },
       {
-        name: "俯身飞鸟",
-        sets: "3组 x 12次",
-        note: "练肩后束，动作慢些。",
-        equipment: "dumbbell",
-        stance: "身体前倾，背尽量保持平稳，膝盖微屈。",
-        grip: "双手各握轻哑铃，手肘略微弯曲。",
-        firstMove: "从下方两侧往外打开，不是耸肩提起来。",
+        name: "单臂扶凳反向飞鸟",
+        sets: "每侧 3组 x 12次",
+        note: "一手扶稳平凳，另一手用轻哑铃练肩后侧；两侧分别完成。",
+        equipment: "bench",
+        extraEquipment: "dumbbell",
+        stance: "站在稳固平凳旁，双脚错步踩稳，从髋部前倾，空手扶住凳面，背部保持自然。",
+        grip: "另一手握轻哑铃，手臂自然垂下，手肘略微弯曲。",
+        firstMove: "持铃手向侧方缓慢打开，再慢慢放下；身体不扭转，做完换边。",
       },
       {
         name: "二头或三头补强",
@@ -459,13 +453,13 @@ const workoutLibrary = {
         firstMove: "屁股往后坐再下蹲，站起时脚踩稳地面。",
       },
       {
-        name: "俯卧撑或器械推胸",
+        name: "坐姿器械推胸",
         sets: "3组 x 10-12次",
-        note: "俯卧撑做不了太多就改器械版本。",
+        note: "用综合训练器的推胸位置，先调轻配重。",
         equipment: "cable",
-        stance: "俯卧撑时双手撑地；器械推胸时坐稳。",
-        grip: "手掌撑地或双手握推胸把手。",
-        firstMove: "从起始位稳稳推开，再慢慢回去。",
+        stance: "坐稳贴住靠垫，双脚踩地，把手与胸部同高。",
+        grip: "双手握住向前推的把手，不用夹胸臂。",
+        firstMove: "把手向前推，再缓慢收回，身体不离开靠垫。",
       },
       {
         name: "高位下拉",
@@ -1060,10 +1054,22 @@ function getExerciseProgressMap(workout) {
   const dayStore = progressStore[todayKey()] || {};
   const saved = dayStore[workout.id] || {};
   // 改名后沿用旧动作记录；新名称的明确勾选或取消优先。
+  const progress = { ...saved };
   if (saved["哑铃飞鸟"] === undefined && saved["夹胸 / 飞鸟"] !== undefined) {
-    return { ...saved, "哑铃飞鸟": saved["夹胸 / 飞鸟"] };
+    progress["哑铃飞鸟"] = saved["夹胸 / 飞鸟"];
   }
-  return saved;
+  const previousReverseFly = saved["坐姿哑铃反向飞鸟"] ?? saved["俯身飞鸟"];
+  if (saved["单臂扶凳反向飞鸟"] === undefined && previousReverseFly !== undefined) {
+    progress["单臂扶凳反向飞鸟"] = previousReverseFly;
+  }
+  const previousCore = saved["坐姿器械卷腹"] ?? saved["核心收尾"] ?? saved["卷腹 / 平板支撑"];
+  if (saved["器械支撑举膝"] === undefined && previousCore !== undefined) {
+    progress["器械支撑举膝"] = previousCore;
+  }
+  if (saved["坐姿器械推胸"] === undefined && saved["俯卧撑或器械推胸"] !== undefined) {
+    progress["坐姿器械推胸"] = saved["俯卧撑或器械推胸"];
+  }
+  return progress;
 }
 
 function countCompletedExercises(workout) {

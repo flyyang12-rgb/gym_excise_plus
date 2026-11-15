@@ -36,7 +36,7 @@ test("general warmups label suitable training areas and keep their media and dat
 test("warmups select the current day's regions, skip recovery and return independent data", () => {
   assert.deepEqual(getWorkoutWarmups({ key: "push" }).map(item => item.id), ["chest-opening", "shoulder-rotation", "wrist-circles"]);
   assert.deepEqual(getWorkoutWarmups({ key: "pull" }).map(item => item.id), ["standing-archer", "shoulder-rotation", "wrist-circles"]);
-  assert.deepEqual(getWorkoutWarmups({ key: "legs" }).map(item => item.id), ["leg-squat", "leg-curl", "ankle-circles"]);
+  assert.deepEqual(getWorkoutWarmups({ key: "legs" }).map(item => item.id), ["ankle-circles", "leg-squat", "leg-curl"]);
   assert.deepEqual(getWorkoutWarmups({ key: "legs", type: "recovery" }), []);
   assert.deepEqual(getWorkoutWarmups({ key: "toString" }), []);
   assert.deepEqual(getWorkoutWarmups(), []);
@@ -48,8 +48,8 @@ test("warmups select the current day's regions, skip recovery and return indepen
 
 test("full-body days select three upper and lower body stretches without accumulating every region", () => {
   const items = getWorkoutStretches({ key: "fullbody", ...workout("标准俯卧撑", "哑铃卧推", "单臂哑铃划船", "高脚杯深蹲", "动感单车匀速骑行") });
-  assert.deepEqual(items.map((item) => item.id), ["chestFront", "lats", "quads"]);
-  assert.equal(getHoldSeconds(items), 150);
+  assert.deepEqual(items.map((item) => item.id), ["chest", "back", "quads"]);
+  assert.equal(getHoldSeconds(items), 120);
   assert.ok(items.every((item) => item.seconds === 30 && item.steps.length === 3 && item.avoid));
 });
 
@@ -101,6 +101,7 @@ test("stretches use only the exercises in the selected workout without changing 
 
 test("planned movements match their own regions while recovery days have no stretch prescription", () => {
   assert.deepEqual(getWorkoutStretches(workout("俯身飞鸟")).map((item) => item.id), ["shoulder"]);
+  assert.deepEqual(getWorkoutStretches(workout("单臂扶凳反向飞鸟")).map((item) => item.id), ["shoulder"]);
   assert.deepEqual(getWorkoutStretches(workout("夹胸 / 飞鸟")).map((item) => item.id), ["chest", "shoulder"]);
   assert.equal(getWorkoutStretches(workout("全身拉伸")).length, 3);
   assert.deepEqual(getWorkoutStretches(workout("臀腿拉伸")).map((item) => item.id), ["hamstrings"]);
@@ -109,10 +110,10 @@ test("planned movements match their own regions while recovery days have no stre
 
 test("new arm and glute stretches have bilateral holds and unknown plans still return at most three matches", () => {
   const push = getWorkoutStretches({ key: "push" });
-  assert.deepEqual(push.map((item) => item.id), ["chest", "triceps", "forearm"]);
+  assert.deepEqual(push.map((item) => item.id), ["chest", "triceps", "shoulder"]);
   assert.equal(getHoldSeconds(push), 150);
   const legs = getWorkoutStretches({ key: "legs" });
-  assert.deepEqual(legs.map((item) => item.id), ["quads", "hamstrings", "hipFlexor"]);
+  assert.deepEqual(legs.map((item) => item.id), ["quads", "hamstrings", "glutes"]);
   assert.equal(getHoldSeconds(legs), 180);
   const fallback = getWorkoutStretches({ key: "new-plan", ...workout("卧推", "下拉", "绳索下压", "深蹲", "跑步机快走") });
   assert.equal(fallback.length, 3);

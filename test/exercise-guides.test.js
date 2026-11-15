@@ -1,5 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const {
   adjustRestDuration,
@@ -22,8 +24,10 @@ test("derives remaining rest time from an absolute end timestamp", () => {
 });
 
 test("normalizes combined workout labels to one primary exercise", () => {
-  assert.equal(normalizeExerciseName("卷腹 / 平板支撑"), "仰卧卷腹");
-  assert.equal(normalizeExerciseName("俯卧撑或器械推胸"), "跪姿俯卧撑");
+  assert.equal(normalizeExerciseName("卷腹 / 平板支撑"), "器械支撑举膝");
+  assert.equal(normalizeExerciseName("核心收尾"), "器械支撑举膝");
+  assert.equal(normalizeExerciseName("坐姿器械卷腹"), "器械支撑举膝");
+  assert.equal(normalizeExerciseName("俯卧撑或器械推胸"), "坐姿器械推胸");
   assert.equal(normalizeExerciseName("二头或三头补强"), "哑铃弯举");
   assert.equal(normalizeExerciseName("椭圆机或单车"), "单车");
 });
@@ -59,6 +63,15 @@ test("returns a complete fallback guide for an unmatched exercise", () => {
   assert.ok(guide.alternative);
 });
 
+test("supported one-arm reverse fly shows the matching rear-shoulder demonstration", () => {
+  const guide = getExerciseGuide({ name: "单臂扶凳反向飞鸟" }, { mediaEnabled: true });
+  assert.equal(guide.hasSpecificGuide, true);
+  assert.equal(guide.target, "肩后束");
+  assert.equal(guide.media.src, "exercise-media/0359-e25F58f.gif");
+  assert.match(guide.steps.join(""), /扶住凳面/);
+  assert.match(guide.mistakes.join(""), /耸肩/);
+});
+
 test("standard push-up has its own instruction and never shows the kneeling demonstration", () => {
   const guide = getExerciseGuide({ name: "标准俯卧撑" }, { mediaEnabled: true });
   assert.equal(guide.name, "标准俯卧撑");
@@ -67,7 +80,21 @@ test("standard push-up has its own instruction and never shows the kneeling demo
   assert.match(guide.steps.join(""), /脚尖踩地/);
   assert.match(guide.alternative, /固定、稳固的高台/);
   assert.match(guide.mistakes.join(""), /疼痛/);
-  assert.equal(getExerciseGuide({ name: "俯卧撑或器械推胸" }).name, "跪姿俯卧撑");
+  assert.equal(getExerciseGuide({ name: "俯卧撑或器械推胸" }).name, "坐姿器械推胸");
+});
+
+test("supported knee raise uses a local GIF showing the legs lifting", () => {
+  const guide = getExerciseGuide({ name: "器械支撑举膝" }, { mediaEnabled: true });
+  assert.equal(guide.hasSpecificGuide, true);
+  assert.equal(guide.media.src, "exercise-media/0826-ZNgOYQU.gif");
+  assert.equal(guide.media.approximate, true);
+  const gif = fs.readFileSync(path.join(__dirname, "..", guide.media.src));
+  assert.equal(gif.subarray(0, 6).toString(), "GIF89a");
+  assert.equal(gif.readUInt16LE(6), 180);
+  assert.equal(gif.readUInt16LE(8), 180);
+  assert.match(guide.steps.join(""), /双脚自然离地/);
+  assert.match(guide.steps.join(""), /屈膝让双腿缓慢向腹部抬起/);
+  assert.doesNotMatch(guide.steps.join(""), /仰卧|撑地|跪/);
 });
 
 test("keeps licensed media disabled until the feature flag is enabled", () => {
