@@ -1785,7 +1785,6 @@ p {
     flex-basis: 91%;
   }
 
-
   .weekly-plan::after {
     flex-basis: calc(9% - 1px);
   }
@@ -2224,176 +2223,6 @@ p {
 
 .app-tabbar {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.diet-panel {
-  display: grid;
-  gap: 18px;
-}
-
-.diet-hero {
-  padding: 24px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18px;
-  border: 1px solid rgba(47, 143, 99, 0.2);
-  background: linear-gradient(135deg, #ffffff, #f0f8f3);
-}
-
-.diet-hero h2 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.6rem); }
-.diet-hero > div > p:last-child { max-width: 680px; margin: 10px 0 0; color: #66736c; line-height: 1.7; }
-
-.diet-goal-badge {
-  flex: 0 0 auto;
-  padding: 8px 12px;
-  border: 1px solid rgba(47, 143, 99, 0.22);
-  color: #247450;
-  background: #fff;
-  font-size: 13px;
-  font-weight: 850;
-}
-
-.diet-principles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.diet-principles > div {
-  min-height: 76px;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  border-left: 4px solid #2f8f63;
-  background: #fff;
-}
-
-.diet-principles span { color: #2f8f63; font-size: 12px; font-weight: 900; }
-.diet-principles strong { font-size: 14px; line-height: 1.45; }
-
-.diet-schedule {
-  padding: 22px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.84);
-}
-
-.diet-section-head { margin-bottom: 14px; }
-.diet-section-head h3 { margin: 0; font-size: 1.35rem; }
-
-.diet-carousel-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.diet-carousel-controls button {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(24, 35, 32, 0.14);
-  background: #fff;
-  color: #26322d;
-  font-size: 18px;
-  font-weight: 900;
-  cursor: pointer;
-}
-
-.diet-carousel-controls span {
-  min-width: 42px;
-  color: #718078;
-  font-size: 12px;
-  text-align: center;
-}
-
-.diet-period-grid {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  outline: none;
-}
-
-.diet-period-grid::-webkit-scrollbar { display: none; }
-
-.diet-period-card {
-  flex: 0 0 calc((100% - 10px) / 2);
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  padding: 16px;
-  border: 1px solid rgba(24, 35, 32, 0.1);
-  background: #f8faf7;
-}
-
-.diet-period-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.diet-period-head > div { display: flex; flex-direction: column; gap: 3px; }
-.diet-period-head strong { font-size: 16px; }
-.diet-period-head span { color: #718078; font-size: 12px; }
-
-.diet-period-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ef6a2e;
-  box-shadow: 0 0 0 5px rgba(239, 106, 46, 0.1);
-}
-
-.diet-period-card ul {
-  margin: 12px 0 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 6px;
-}
-
-.diet-period-card li { color: #46534c; font-size: 13px; line-height: 1.5; }
-.diet-period-card li::marker { color: #2f8f63; }
-
-.diet-disclaimer {
-  margin: 0;
-  padding: 12px 14px;
-  border-left: 4px solid #d99a21;
-  color: #6d6653;
-  background: #fffaf0;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.diet-recovery {
-  order: -1;
-  padding: 22px;
-  border: 1px solid var(--line);
-  background: #fff;
-}
-
-.diet-recovery .recovery-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.diet-recovery .recovery-card,
-.diet-recovery .recovery-card + .recovery-card {
-  min-height: 0;
-  padding: 14px;
-}
-
-@media (max-width: 720px) {
-  .diet-hero { padding: 18px; flex-direction: column; }
-  .diet-principles { grid-template-columns: 1fr; }
-  .diet-principles > div { min-height: 0; }
-  .diet-schedule, .diet-recovery { padding: 16px; }
-  .diet-section-head { align-items: end; }
-  .diet-period-card { flex-basis: 100%; }
-  .diet-recovery .recovery-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 900px) {
@@ -4319,20 +4148,6 @@ html {
   overflow-x: clip;
 }
 
-body,
-.app-shell,
-.app-module,
-.dashboard-layout,
-.plan-panel,
-.workout-panel,
-.exercise-stepper,
-.exercise-card,
-.diet-panel,
-.equipment-panel {
-  min-width: 0;
-  max-width: 100%;
-}
-
 img,
 video {
   max-width: 100%;
@@ -4359,28 +4174,6 @@ video {
   body {
     padding-inline: clamp(8px, 3vw, 15px);
     padding-bottom: calc(92px + env(safe-area-inset-bottom));
-  }
-
-  .hero,
-  .plan-panel,
-  .workout-panel,
-  .training-notes-panel,
-  .diet-panel,
-  .equipment-panel {
-    width: 100%;
-  }
-
-  .section-head h2,
-  .diet-hero h2,
-  .module-page-head h2 {
-    overflow-wrap: anywhere;
-  }
-
-  .step-nav-button,
-  .primary-button,
-  .module-action-button,
-  .diet-carousel-controls button {
-    min-height: 44px;
   }
 
   .guide-tabs button {
@@ -4433,25 +4226,6 @@ video {
     box-shadow: 0 12px 26px rgba(16, 24, 39, 0.08);
   }
 
-  .diet-panel,
-  .diet-panel > *,
-  #dietGuide,
-  #dietGuide > *,
-  .diet-recovery,
-  .diet-recovery .recovery-grid,
-  .diet-schedule,
-  .diet-period-grid {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .diet-recovery .recovery-card,
-  .diet-recovery .recovery-card + .recovery-card,
-  .diet-recovery .recovery-card:first-child {
-    width: 100%;
-    min-width: 0;
-  }
 }
 
 @media (max-width: 430px) {
@@ -4564,20 +4338,6 @@ video {
     padding-inline: 8px;
   }
 
-  .diet-section-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px;
-  }
-
-  .diet-carousel-controls {
-    gap: 4px;
-  }
-
-  .diet-carousel-controls button {
-    width: 44px;
-  }
-
   .bmi-modal,
   .ai-modal {
     padding: 8px;
@@ -4614,25 +4374,6 @@ video {
   .app-shell {
     width: 100%;
     padding-inline: 2px;
-  }
-
-  .hero,
-  .hero-main,
-  .hero-side,
-  .hero-overview,
-  .profile-calendar,
-  .profile-calendar-head,
-  .plan-panel,
-  .workout-panel,
-  .training-notes-panel,
-  .secondary-section,
-  .diet-hero,
-  .diet-section-head,
-  .equipment-card,
-  .equipment-content {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
   }
 
   .hero {
@@ -4694,13 +4435,6 @@ video {
     padding-inline: 2px;
   }
 
-  .section-head h2,
-  .module-page-head h2,
-  .diet-hero h2 {
-    font-size: 1.3rem;
-    line-height: 1.2;
-  }
-
   .weekly-plan .day-card {
     flex-basis: 94%;
   }
@@ -4733,14 +4467,6 @@ video {
   .guide-tabs button {
     padding-inline: 8px;
     font-size: 11px;
-  }
-
-  .diet-section-head {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .diet-carousel-controls {
-    justify-content: space-between;
   }
 
   .app-tabbar button {
@@ -4925,13 +4651,6 @@ video {
     margin-bottom: 14px;
   }
 
-  .section-head h2,
-  .module-page-head h2,
-  .diet-hero h2 {
-    font-size: clamp(1.25rem, 6vw, 1.55rem);
-    line-height: 1.2;
-  }
-
   .frequency-tabs {
     width: 100%;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -5063,15 +4782,6 @@ video {
 
   .equipment-image {
     aspect-ratio: 16 / 10;
-  }
-
-  .diet-panel {
-    gap: 12px;
-  }
-
-  .diet-hero {
-    padding: 16px;
-    border-radius: 14px;
   }
 
   .recovery-actions,
@@ -5227,36 +4937,6 @@ body.has-modal-open {
   animation: moduleFlowIn var(--motion-slow) var(--motion-ease-out) both;
 }
 
-.frequency-tabs button,
-.goal-tabs button,
-.app-tabbar button,
-.app-tabbar button span,
-.primary-button,
-.ghost-button,
-.soft-button,
-.guide-button,
-.module-action-button,
-.note-add-button,
-.note-ghost-button,
-.note-save-button,
-.bmi-modal-close,
-.ai-quick-prompts button,
-.diet-carousel-controls button,
-.dock-button,
-.day-card-shell,
-.equipment-card,
-.recovery-card,
-.guide-tabs button,
-.tutorial-link {
-  transition:
-    transform var(--motion-fast) var(--motion-ease),
-    box-shadow var(--motion-base) var(--motion-ease),
-    border-color var(--motion-base) ease,
-    background-color var(--motion-base) ease,
-    color var(--motion-base) ease,
-    opacity var(--motion-fast) ease;
-}
-
 .frequency-tabs button.is-active,
 .goal-tabs button.is-active,
 .app-tabbar button.is-active {
@@ -5314,44 +4994,9 @@ body.has-modal-open {
     transform: translateY(-3px);
   }
 
-  .primary-button:hover,
-  .ghost-button:hover,
-  .soft-button:hover,
-  .guide-button:hover,
-  .module-action-button:hover,
-  .note-save-button:hover,
-  .note-ghost-button:hover,
-  .bmi-modal-close:hover,
-  .ai-quick-prompts button:hover,
-  .diet-carousel-controls button:hover,
-  .dock-button:hover {
-    transform: translateY(-1px);
-  }
-
   .tutorial-link:hover {
     transform: translateX(2px);
   }
-}
-
-.frequency-tabs button:active,
-.goal-tabs button:active,
-.app-tabbar button:active,
-.primary-button:active,
-.ghost-button:active,
-.soft-button:active,
-.guide-button:active,
-.module-action-button:active,
-.note-add-button:active,
-.note-ghost-button:active,
-.note-save-button:active,
-.bmi-modal-close:active,
-.ai-quick-prompts button:active,
-.diet-carousel-controls button:active,
-.dock-button:active,
-.step-nav-button:not(:disabled):active,
-.exercise-check-card:active {
-  transform: translateY(1px) scale(0.98);
-  transition-duration: 80ms;
 }
 
 .day-card:active .day-card-shell,
@@ -5469,29 +5114,6 @@ body.has-modal-open {
     animation: none !important;
   }
 
-  .frequency-tabs button,
-  .goal-tabs button,
-  .app-tabbar button,
-  .app-tabbar button span,
-  .primary-button,
-  .ghost-button,
-  .soft-button,
-  .guide-button,
-  .module-action-button,
-  .note-add-button,
-  .note-ghost-button,
-  .note-save-button,
-  .bmi-modal-close,
-  .ai-quick-prompts button,
-  .diet-carousel-controls button,
-  .dock-button,
-  .day-card-shell,
-  .equipment-card,
-  .recovery-card,
-  .guide-tabs button,
-  .tutorial-link {
-    transition-duration: 0.01ms !important;
-  }
 }
 
 /* Final phone precedence: later legacy breakpoints must not enlarge the workout again. */
@@ -6194,14 +5816,6 @@ body.has-modal-open {
 .note-add-button { display: flex; align-items: center; justify-content: center; gap: 6px; width: auto; height: auto; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; box-shadow: none; }
 .note-add-button span { width: auto; height: auto; color: var(--accent-deep); font-size: 22px; line-height: 1; }
 .note-empty { color: var(--muted); font-size: 14px; }
-.diet-period-card li, .diet-principles li { font-size: 14px; line-height: 1.65; }
-.diet-period-head span { font-size: 13px; }
-.diet-hero h2 { line-height: 1.35; }
-.diet-recovery { padding: 0; border: 0; }
-.diet-schedule { border-radius: 14px; }
-.diet-section-head h3 { font-size: 20px; line-height: 1.4; }
-.diet-period-card { border-radius: 12px; }
-.diet-carousel-controls button { width: 44px; height: 44px; border-radius: 10px; }
 .app-module-page .recovery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .app-module-page .recovery-card, .app-module-page .recovery-card + .recovery-card { min-height: 120px; background: var(--surface); box-shadow: none; }
 .app-module-page .recovery-card::after { display: none; }
@@ -6623,3 +6237,56 @@ body.has-modal-open {
   .primary-button, .soft-button, .module-action-button, .app-tabbar button { transition: none; }
   .app-tabbar button:active { transform: none; }
 }
+
+/* 2026.12.03 · 统一排版、数字与背景层次。 */
+body {
+  background:
+    radial-gradient(1100px 520px at 18% -8%, rgba(255, 241, 234, 0.9) 0%, rgba(255, 241, 234, 0) 62%),
+    radial-gradient(900px 460px at 100% 0%, rgba(237, 248, 242, 0.7) 0%, rgba(237, 248, 242, 0) 58%),
+    var(--bg);
+}
+
+.hero {
+  background: linear-gradient(155deg, #fffdf9 0%, var(--surface) 48%, #fff7f0 100%);
+}
+
+:where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+:where(.exercise-timer-time strong, .rest-ring strong, .stepper-count strong, .stretch-hold, .stretch-time) {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgba(239, 106, 46, 0.22);
+  color: var(--text);
+}
+
+.empty-text,
+.note-empty {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  background: var(--surface-soft);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primary-button,
+  .soft-button,
+  .step-nav-button,
+  .module-action-button {
+    transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .primary-button:hover,
+  .soft-button:hover,
+  .step-nav-button:hover,
+  .module-action-button:hover {
+    transform: translateY(-1px);
+  }
+}
+

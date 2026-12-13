@@ -30,19 +30,38 @@ const rootDir = __dirname;
 
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
+  ".gif": "image/gif",
   ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
+  ".ico": "image/x-icon",
+  ".jpeg": "image/jpeg",
   ".jpg": "image/jpeg",
+  ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
+  ".mp4": "video/mp4",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".webm": "video/webm",
+  ".webp": "image/webp",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
 };
 
 function serveStatic(req, res) {
-  const requestPath = decodeURIComponent(new URL(req.url, `http://localhost:${port}`).pathname);
+  let requestPath;
+  try {
+    requestPath = decodeURIComponent(new URL(req.url, `http://localhost:${port}`).pathname);
+  } catch {
+    res.statusCode = 400;
+    res.end("Bad request");
+    return;
+  }
+
   const filePath = path.join(rootDir, requestPath === "/" ? "index.html" : requestPath);
   const normalizedPath = path.normalize(filePath);
+  const insideRoot = normalizedPath === rootDir || normalizedPath.startsWith(rootDir + path.sep);
 
-  if (!normalizedPath.startsWith(rootDir)) {
+  if (!insideRoot) {
     res.statusCode = 403;
     res.end("Forbidden");
     return;
@@ -50,12 +69,18 @@ function serveStatic(req, res) {
 
   fs.readFile(normalizedPath, (error, content) => {
     if (error) {
-      res.statusCode = error.code === "ENOENT" ? 404 : 500;
-      res.end(error.code === "ENOENT" ? "Not found" : "Server error");
+      const notFound = error.code === "ENOENT" || error.code === "EISDIR";
+      res.statusCode = notFound ? 404 : 500;
+      res.end(notFound ? "Not found" : "Server error");
       return;
     }
 
-    res.setHeader("Content-Type", mimeTypes[path.extname(normalizedPath)] || "application/octet-stream");
+    const extension = path.extname(normalizedPath).toLowerCase();
+    res.setHeader("Content-Type", mimeTypes[extension] || "application/octet-stream");
+    res.setHeader(
+      "Cache-Control",
+      extension === ".html" || extension === ".css" || extension === ".js" ? "no-cache" : "public, max-age=86400",
+    );
     res.end(content);
   });
 }
@@ -70,5 +95,6 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, () => {
-  console.log(`Fitness helper running at http://localhost:${port}`);
+  const { port: listeningPort } = server.address();
+  console.log(`Fitness helper running at http://localhost:${listeningPort}`);
 });

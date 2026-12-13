@@ -1,6 +1,6 @@
 {
-  "retrievedAt": "2026-11-10",
-  "poseReview": "按素材库英文名称与动作说明匹配，并校验 GIF/JPG 格式、180×180 尺寸和帧数；小幅蹲起与浅弓步保留幅度差异提示。",
+  "retrievedAt": "2026-12-03",
+  "poseReview": "查看实际 GIF 关键帧；删除含摸地动作的交替浅弓步，换成站姿侧抬腿；周四采用浅蹲、侧抬腿、提踵三种活动。",
   "style": "全部使用 Gym visual / ExerciseDB 灰色人体与红色肌肉 GIF；减少动态效果时显示同源 JPG。",
   "assets": [
     {
@@ -150,24 +150,24 @@
       "durationSeconds": 3.0
     },
     {
-      "warmupId": "alternating-lunge",
-      "title": "交替浅弓步",
-      "sourceName": "back and forth step",
-      "gif": "3672-fNGumX0.gif",
-      "poster": "3672-fNGumX0.jpg",
+      "warmupId": "hip-abduction",
+      "title": "站姿侧抬腿",
+      "sourceName": "straight leg outer hip abductor",
+      "gif": "1427-mQ1tBXn.gif",
+      "poster": "1427-mQ1tBXn.jpg",
       "sourceRepository": "https://github.com/MrZaKaRiA/exercises-dataset",
-      "sourceGif": "https://github.com/MrZaKaRiA/exercises-dataset/blob/main/videos/3672-fNGumX0.gif",
-      "sourcePoster": "https://github.com/MrZaKaRiA/exercises-dataset/blob/main/images/3672-fNGumX0.jpg",
+      "sourceGif": "https://github.com/MrZaKaRiA/exercises-dataset/blob/main/videos/1427-mQ1tBXn.gif",
+      "sourcePoster": "https://github.com/MrZaKaRiA/exercises-dataset/blob/main/images/1427-mQ1tBXn.jpg",
       "attribution": "Gym visual / ExerciseDB / AscendAPI",
       "usage": "原数据集声明仅供教育及非商业研究使用；版权归原权利人。文件未修改。",
-      "gifSha256": "7355d19f20be9b8029ad9cf7671f61900ba504f84a0720933ff5ec82765c2732",
-      "posterSha256": "8bec2449765b38c6314247e06ab37830d74583d6f5e6262a1700dac06d263ab7",
+      "gifSha256": "84ff18f3be43547daa5ff4e4f0ec12a13fc3abd1b51cfdaef992ca8501b90034",
+      "posterSha256": "9e3705cfb83ac6cff8aad75530fd9cf7e45b334c675cc5481ced49c4de1f208a",
       "width": 180,
       "height": 180,
-      "frames": 24,
-      "durationSeconds": 5.0,
-      "approximate": true,
-      "note": "动图弓步较深，热身只迈小步、浅屈膝。"
+      "frames": 12,
+      "durationSeconds": 3,
+      "reviewedAt": "2026-12-03",
+      "poseVerified": true
     },
     {
       "warmupId": "pelvic-tilt",

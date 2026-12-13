@@ -49,6 +49,8 @@ function loadPageLogic(windowOverrides = {}) {
       ...windowOverrides,
     },
   });
+  const planSource = fs.readFileSync(path.join(__dirname, "../plan-data.js"), "utf8");
+  vm.runInContext(planSource, context);
   const source = fs.readFileSync(path.join(__dirname, "../script.js"), "utf8");
   vm.runInContext(source.replace(/\binit\(\);\s*$/, ""), context);
   const run = (code) => vm.runInContext(code, context);
@@ -168,7 +170,7 @@ test("warmup and post-workout blocks show together and both follow the selected 
   for (const [id, expected] of [
     ["周一-push-0", ["动态扩胸", "轻哑铃肩外旋", "手腕绕环"]],
     ["周二-pull-1", ["站姿弓箭转体", "轻哑铃肩外旋", "手腕绕环"]],
-    ["周四-legs-2", ["扶稳踝绕环", "徒手小幅蹲起", "站姿单腿屈膝"]],
+    ["周四-legs-2", ["徒手小幅蹲起", "站姿侧抬腿", "站姿提踵"]],
   ]) {
     run(`activeDayId = "${id}"; renderStretchPage()`);
     const titles = JSON.parse(run('JSON.stringify([...elements.warmupList.innerHTML.matchAll(/<h3>([^<]+)/g)].map(match => match[1]))'));
@@ -183,10 +185,10 @@ test("warmup and post-workout blocks show together and both follow the selected 
     assert.equal((html.match(/data-carousel-slide/g) || []).length, expected.length);
     assert.equal((html.match(/class="stretch-quick-fact"/g) || []).length, expected.length * 2);
     assert.match(html, /热身节奏与呼吸/);
-    assert.doesNotMatch(run("elements.stretchPageList.innerHTML"), /动态扩胸|轻哑铃肩外旋|徒手小幅蹲起|站姿提踵|扶稳踝绕环|站姿弓箭转体|手腕绕环|站姿单腿屈膝|交替浅弓步|站姿骨盆前后倾/);
+    assert.doesNotMatch(run("elements.stretchPageList.innerHTML"), /动态扩胸|轻哑铃肩外旋|徒手小幅蹲起|站姿提踵|扶稳踝绕环|站姿弓箭转体|手腕绕环|站姿单腿屈膝|站姿侧抬腿|站姿骨盆前后倾/);
   }
-  assert.match(run("elements.warmupList.innerHTML"), /每侧顺逆各 5 圈/);
-  assert.match(run("elements.warmupList.innerHTML"), /每圈约 2–3 秒/);
+  assert.match(run("elements.warmupList.innerHTML"), /每侧 6–8 次/);
+  assert.match(run("elements.warmupList.innerHTML"), /抬腿、收回各约 2 秒/);
   assert.match(run("elements.warmupList.innerHTML"), /近似示范：动图演示蹲起路线/);
 });
 
@@ -296,7 +298,7 @@ test("page and popup show the same two or three stretches for the selected train
   for (const [dayId, expected] of [
     ["周一-push-0", ["扶凳开胸拉伸", "头顶屈肘拉伸", "横抱臂拉伸"]],
     ["周二-pull-1", ["站姿前伸拉背", "站姿侧腰拉伸", "侧向屈腕拉伸"]],
-    ["周四-legs-2", ["毛巾辅助腿前侧拉伸", "坐姿腿后侧拉伸", "坐姿搭腿拉臀"]],
+    ["周四-legs-2", ["扶稳站姿拉腿前侧", "站姿勾脚拉腿后侧", "坐姿搭腿拉臀"]],
     ["周六-shoulder-3", ["横抱臂拉伸", "头顶屈肘拉伸", "站姿前伸拉背"]],
   ]) {
     run(`activeDayId = "${dayId}"; renderStretchPage(); stretchWorkout = getActiveWorkout(); renderStretchList();`);
@@ -386,7 +388,7 @@ test("stretch carousel pauses inactive videos and only loads the selected visibl
 test("stretch carousel keeps text and mnemonics with media disabled and details initially collapsed", () => {
   const { run } = loadPageLogic({ StretchGuide });
   const html = run('renderStretchCards(window.StretchGuide.getWorkoutStretches({ key: "legs" }), { carousel: true })');
-  assert.match(html, /扶稳套脚，膝朝下，腰不顶/);
+  assert.match(html, /一手扶稳，一手握脚，双膝靠近/);
   assert.match(html, /不要压膝或追求弯腰幅度/);
   assert.equal((html.match(/class="stretch-slide"/g) || []).length, 3);
   assert.equal((html.match(/每侧 30 秒/g) || []).length, 3);
@@ -625,7 +627,7 @@ test("fat-loss plans have two different simple exercises each day before final c
           assert.ok(!exercise.timerSegments);
           if (exercise.phase === "strength") {
             assert.equal(exercise.durationSeconds, 240);
-            assert.match(exercise.sets, /轻重量.*2组 × 10次/);
+            assert.match(exercise.sets, /轻重量.*2 组 × 10 次/);
             assert.ok(["cable", "dumbbell"].includes(exercise.equipment));
           } else {
             assert.equal(exercise.phase, "warmup");

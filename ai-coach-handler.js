@@ -30,6 +30,7 @@ function readJsonBody(req) {
     req.on("data", (chunk) => {
       body += chunk;
       if (body.length > 1024 * 1024) {
+        req.destroy();
         reject(new Error("Request body is too large"));
       }
     });
@@ -158,6 +159,8 @@ async function createCoachAnswer(question, context) {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
+    // 上游模型卡住时不要无限占用本地请求。
+    signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(15000) : undefined,
     body: JSON.stringify({
       model: getModel(),
       messages: [
@@ -229,10 +232,11 @@ async function handleAiCoachRequest(req, res) {
     const answer = await createCoachAnswer(question.slice(0, 800), body.context || {});
     sendJson(res, 200, { answer });
   } catch (error) {
+    const timedOut = error.name === "TimeoutError" || error.name === "AbortError";
     console.error(error);
-    sendJson(res, error.statusCode || 500, {
-      error: "AI coach is unavailable",
-      code: error.publicCode || "ai_coach_unavailable",
+    sendJson(res, timedOut ? 504 : error.statusCode || 500, {
+      error: timedOut ? "AI coach timed out" : "AI coach is unavailable",
+      code: timedOut ? "model_timeout" : error.publicCode || "ai_coach_unavailable",
     });
   }
 }

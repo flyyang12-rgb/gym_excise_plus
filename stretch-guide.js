@@ -37,19 +37,19 @@
       avoid: "不要拉脖子、反弓腰部或硬压手肘；肩部不适时跳过。",
     },
     {
-      id: "quads", title: "毛巾辅助腿前侧拉伸", area: "大腿前侧、髋前侧", seconds: 30, sides: 2,
-      memoryCue: "扶稳套脚，膝朝下，腰不顶。",
-      safetyNote: "支撑要固定，毛巾套在脚背上；站不稳或膝痛就跳过。",
-      cue: "用毛巾辅助拉住脚背，膝盖朝下，不硬拽、不顶腰。",
-      steps: ["站在稳固椅背或墙面旁，一手扶稳，把毛巾套在另一侧脚背上，双手轻握毛巾两端。", "屈膝让脚跟缓慢靠近臀部，双膝尽量靠近、朝向地面，身体保持直立。", "大腿前侧有轻微牵拉感即可，保持约 30 秒，慢慢放松毛巾后换边。"],
-      avoid: "支撑不能滑动或折叠；不要把毛巾套在脚踝关节上硬拉，不要反弓腰，站不稳或膝痛时跳过。",
+      id: "quads", title: "扶稳站姿拉腿前侧", area: "大腿前侧", seconds: 30, sides: 2,
+      memoryCue: "一手扶稳，一手握脚，双膝靠近。",
+      safetyNote: "身体直立、不顶腰；够不到脚或膝痛就跳过。",
+      cue: "扶稳站直，握住同侧脚踝，让脚跟轻轻靠近臀部。",
+      steps: ["侧身站在墙边或固定扶手旁，一手扶稳，支撑脚踩稳，膝盖不锁死。", "另一腿向后屈膝，同侧手握脚踝，双膝尽量靠近并朝下，身体保持直立。", "大腿前侧有轻微牵拉感即可，保持约 30 秒，缓慢放脚后换边。"],
+      avoid: "不硬拽脚、不把膝盖向后抬、不反弓腰；够不到脚、站不稳或膝痛时跳过。",
     },
     {
-      id: "hamstrings", title: "坐姿腿后侧拉伸", area: "大腿后侧", seconds: 30, sides: 2,
+      id: "hamstrings", title: "站姿勾脚拉腿后侧", area: "大腿后侧", seconds: 30, sides: 2,
       memoryCue: "脚跟着地，髋前折，背不弓。",
       safetyNote: "膝微弯，不追求摸脚；麻木或放射痛就停。",
       cue: "从髋部轻轻前倾，不弓背去摸脚。",
-      steps: ["坐在稳固凳子的前沿，一条腿向前伸，脚跟着地，膝盖保留一点弯曲。", "背部保持自然，从髋部轻轻前倾，到腿后侧有牵拉感就停。", "不追求碰到脚尖，正常呼吸，保持约 30 秒后换边。"],
+      steps: ["站稳后，一只脚向前迈小步，脚跟着地、脚尖勾起，后腿稍屈膝。", "双手轻放在后腿大腿上，背部保持自然，从髋部轻轻前倾，到前腿后侧有牵拉感就停。", "不追求碰到脚尖，正常呼吸，保持约 30 秒，慢慢站直后换边。"],
       avoid: "不要把膝盖压死、弓背或弹震；出现麻木或放射痛时停止。",
     },
     {
@@ -70,19 +70,19 @@
     },
     {
       id: "lats", title: "站姿侧腰拉伸", area: "背阔肌、侧腰", seconds: 30, sides: 2,
-      memoryCue: "双臂侧举，慢慢侧倒，骨盆不顶。",
+      memoryCue: "一手放头侧，轻轻侧弯，不拉脖子。",
       safetyNote: "不甩腰、不追求大幅度；肩或腰不适就停。",
-      cue: "双臂向两侧展开，上身缓慢侧屈，侧腰轻微牵拉即可。",
-      steps: ["双脚与肩同宽站稳，膝盖微弯，双臂向两侧伸到舒服的高度。", "骨盆尽量朝前，上身缓慢向一侧侧屈，不向前折腰或向后挺。", "侧腰和背阔肌有轻微牵拉感即可，保持约 30 秒，回正后换边。"],
+      cue: "一手轻放头侧，另一手自然下垂，上身缓慢向下垂手一侧侧弯。",
+      steps: ["双脚与肩同宽站稳，膝盖微弯，一手轻放头侧，另一手自然下垂。", "骨盆尽量朝前，上身缓慢向下垂手一侧侧弯，不向前折腰或向后挺。", "侧腰有轻微牵拉感即可，保持约 30 秒，回正后换边。"],
       avoid: "不要快速甩腰、扭转骨盆或硬压手臂；肩部或腰部疼痛时停止。",
     },
     {
-      id: "chestFront", title: "胸前交臂拉伸", area: "胸部、肩前侧", seconds: 30, sides: 1,
-      memoryCue: "双臂交叠，肩胛轻夹，肩放松。",
-      safetyNote: "不耸肩、不挺腰，不用力硬夹肩胛。",
-      cue: "双臂在胸前交叠，轻轻收紧肩胛，胸前有轻微牵拉感。",
-      steps: ["双脚与肩同宽站稳，双臂向前伸到肩部下方舒服的高度。", "双臂在胸前交叠，手指自然相扣，肩膀放松，不耸肩。", "轻轻收紧肩胛，同时双手向前送，胸前有轻微牵拉感即可，保持约 30 秒。"],
-      avoid: "不要挺腰、耸肩或用力硬夹肩胛；肩前侧疼痛或卡住时停止。",
+      id: "chestFront", title: "扶墙单臂开胸", area: "胸部、肩前侧", seconds: 30, sides: 2,
+      memoryCue: "前臂扶稳，身体微转，肩膀放低。",
+      safetyNote: "手臂不高过肩，不顶腰；肩前侧痛就停。",
+      cue: "前臂轻贴墙边，身体缓慢向外转一点，让胸前轻微牵拉。",
+      steps: ["侧身站在稳固墙边或门框旁，屈肘约 90 度，前臂贴住支撑，肘部不高于肩。", "双脚踩稳，身体缓慢向远离支撑的一侧转一点，肩膀放松，不挺腰。", "胸前有轻微牵拉感即可，保持约 30 秒，回正后换边。"],
+      avoid: "不猛转身体，不压肩关节；支撑不稳或肩前侧疼痛时停止。",
     },
     {
       id: "forearm", title: "侧向屈腕拉伸", area: "前臂、手腕", seconds: 30, sides: 2,
@@ -93,11 +93,11 @@
       avoid: "不要猛拉手指或压手肘；出现手腕疼痛、麻木或刺痛时停止。",
     },
     {
-      id: "hipFlexor", title: "站姿弓步髋前拉伸", area: "髋前侧、大腿前侧", seconds: 30, sides: 2,
+      id: "hipFlexor", title: "低台阶弓步拉髋前侧", area: "髋前侧、大腿前侧", seconds: 30, sides: 2,
       memoryCue: "前膝微弯，骨盆正，后侧髋轻沉。",
-      safetyNote: "只做站姿浅弓步，不跪地、不压腰；膝或腰痛就停。",
-      cue: "前后脚站稳，前膝微弯，后侧髋前方有轻微牵拉感。",
-      steps: ["双脚与髋同宽站稳，一只脚向前迈一步，后脚踩稳，双手扶在前腿大腿上。", "前膝缓慢弯曲并朝脚尖方向移动，后腿自然伸直，骨盆保持朝前，不塌腰。", "后侧髋前方有轻微牵拉感即可，保持约 30 秒，站直后换边。"],
+      safetyNote: "只用固定低台阶；没有稳固台阶就跳过，不压腰。",
+      cue: "前脚放稳在低台阶上，身体直立，轻轻前移到后侧髋前有牵拉感。",
+      steps: ["一只脚踩上固定低台阶，另一只脚留在后方地面，双手轻扶前腿大腿。", "骨盆朝前、腹部轻收，身体直立着轻轻前移，后腿自然伸展，不塌腰。", "后侧髋前方有轻微牵拉感即可，保持约 30 秒，慢慢收回后换边。"],
       avoid: "不要跪地、弓步过深或向前顶腰；膝盖、髋部或腰部疼痛时停止。",
     },
   ];
@@ -107,23 +107,43 @@
     back: "1365-GSDioYu",
     shoulder: "0669-xifhB5W",
     triceps: "0643-Z5YStHW",
-    quads: "1564-tFGKm99",
-    hamstrings: "1548-xGgAGPm",
+    quads: "standing-quads-motion-v2",
+    hamstrings: "standing-hamstrings-motion-v1",
     glutes: "2567-QY39eBr",
     calves: "1377-m0tCHqc",
     lats: "0794-1jXLYEw",
-    chestFront: "1271-Uto7l43",
+    chestFront: "standing-chest-motion-v1",
     forearm: "0721-UtmIqcI",
-    hipFlexor: "1585-0mB6wHO",
+    hipFlexor: "standing-hip-flexor-motion-v1",
+  };
+
+  const originalAnimations = {
+    quads: {
+      source: "exercise-media/standing-quads-animation.md",
+      reference: "https://hw.qld.gov.au/physical-activity/standing-quadriceps-stretch/",
+    },
+    hamstrings: {
+      source: "exercise-media/standing-stretches-animations.md#hamstrings",
+      reference: "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/stretching-exercises",
+    },
+    chestFront: {
+      source: "exercise-media/standing-stretches-animations.md#chest",
+      reference: "https://chopib.staywellsolutionsonline.com/Bedside/22%2C36718",
+    },
+    hipFlexor: {
+      source: "exercise-media/standing-stretches-animations.md#hip-flexor",
+      reference: "https://www.wwl.nhs.uk/media/.leaflets/65782f3d32ba36.26336801.pdf",
+    },
   };
 
   function copyStretch(item, options) {
     const file = mediaFiles[item.id];
+    const originalAnimation = originalAnimations[item.id];
     const media = {
       src: `exercise-media/${file}.gif`, poster: `exercise-media/${file}.jpg`,
-      alt: `${item.title}动作示范`, attribution: "© Gym visual · ExerciseDB",
-      attributionUrl: "https://gymvisual.com/",
-      sourceUrl: `https://github.com/MrZaKaRiA/exercises-dataset/blob/main/videos/${file}.gif`,
+      alt: `${item.title}动作示范`, attribution: originalAnimation ? "原创动作示意 · 姿势参考" : "© Gym visual · ExerciseDB",
+      attributionUrl: originalAnimation ? originalAnimation.reference : "https://gymvisual.com/",
+      sourceUrl: originalAnimation ? originalAnimation.source : `https://github.com/MrZaKaRiA/exercises-dataset/blob/main/videos/${file}.gif`,
     };
     return {
       ...item,
@@ -152,12 +172,12 @@
       },
     },
     {
-      id: "shoulder-rotation", title: "轻哑铃肩外旋", area: "肩袖、肩关节活动", suitableFor: ["练胸前", "练背前", "练肩前"], repetitions: "8–10 次",
+      id: "shoulder-rotation", title: "轻哑铃肩外旋", area: "肩袖、肩关节活动", suitableFor: ["练胸前", "练背前", "练肩前"], repetitions: "每侧 8–10 次",
       tempo: "上转、回落各约 2 秒", breathing: "自然呼吸，不憋气",
       memoryCue: "大臂稳，前臂转，重量轻一点。",
       safetyNote: "只用轻哑铃或水瓶，不耸肩、不顶腰；不硬转到最大幅度。",
       cue: "手肘弯曲约 90 度，轻握哑铃，前臂缓慢向上转再回落。",
-      steps: ["双脚站稳、腹部轻收，双手各握一个轻哑铃或水瓶，双臂向两侧抬到舒服的高度。", "手肘弯曲约 90 度并尽量保持位置，前臂缓慢向上旋转，幅度以肩部舒适为准。", "再慢慢回落，重复 8–10 次；感觉吃力就减轻重量或停下，不追求发热酸胀。"],
+      steps: ["双脚站稳、腹部轻收，一手握轻哑铃或水瓶，上臂向侧面抬到舒服的高度，另一手自然扶髋。", "持哑铃一侧手肘弯曲约 90 度并尽量保持位置，前臂缓慢向上旋转，幅度以肩部舒适为准。", "再慢慢回落，每侧重复 8–10 次；感觉吃力就减轻重量或停下，不追求发热酸胀。"],
       avoid: "不用大重量，不耸肩、不反弓腰；不要硬转到最大幅度，疼痛或卡住时停止。",
       media: {
         src: "exercise-media/0864-x306lCW.gif", poster: "exercise-media/0864-x306lCW.jpg",
@@ -227,8 +247,8 @@
       tempo: "每圈约 2 秒", breathing: "自然呼吸，不憋气",
       memoryCue: "手臂伸稳，手腕慢转，手指轻握。",
       safetyNote: "不甩手腕、不握死拳；手腕痛或麻木就停。",
-      cue: "双臂向前伸稳，只让手腕缓慢画圈。",
-      steps: ["双脚站稳，双臂向前伸到舒服的高度，双手轻轻握拳。", "保持前臂稳定，双手手腕同时缓慢顺时针画圈，不甩动。", "做 8 圈后换逆时针再做 8 圈，手指不要握得过紧。"],
+      cue: "屈肘让前臂伸稳，只让手腕缓慢画圈。",
+      steps: ["双脚站稳，双肘弯曲，前臂向前伸到舒服的位置，双手放松。", "保持前臂稳定，双手手腕同时缓慢顺时针画圈，不甩动。", "做 8 圈后换逆时针再做 8 圈，手指不要握得过紧。"],
       avoid: "不要快速甩腕或握死拳；手腕疼痛、麻木或刺痛时停止。",
       media: {
         src: "exercise-media/1428-2zNKRUB.gif", poster: "exercise-media/1428-2zNKRUB.jpg",
@@ -251,18 +271,17 @@
       },
     },
     {
-      id: "alternating-lunge", title: "交替浅弓步", area: "髋部、臀腿活动", suitableFor: ["练腿前", "全身训练前"], repetitions: "每侧 6 次",
-      tempo: "迈步、收回各约 2 秒", breathing: "自然呼吸，不憋气",
-      memoryCue: "小步前迈，膝盖同向，踩稳收回。",
-      safetyNote: "只迈小步、浅屈膝，不追求动图深度；膝或髋痛就停。",
-      cue: "左右交替向前迈小步，前膝微弯，再踩稳收回。",
-      steps: ["双脚与肩同宽站稳，双手轻放髋部，身体保持直立。", "一只脚向前迈一小步，前膝朝脚尖方向轻微弯曲，后脚保持稳定。", "前脚蹬地收回，换另一侧，各做 6 次，不追求弓步深度。"],
-      avoid: "不要弓步过深、膝盖内扣或快速跳动；膝部或髋部疼痛时停止。",
+      id: "hip-abduction", title: "站姿侧抬腿", area: "髋部、臀部外侧", suitableFor: ["练腿前", "全身训练前"], repetitions: "每侧 6–8 次",
+      tempo: "抬腿、收回各约 2 秒", breathing: "自然呼吸，不憋气",
+      memoryCue: "身体站直，脚尖朝前，侧抬一点。",
+      safetyNote: "可轻扶墙保持平衡；不甩腿、不侧倒身体。",
+      cue: "一只腿缓慢向侧面抬起一点，再慢慢收回。",
+      steps: ["站在稳固支撑旁，必要时一手轻扶，支撑腿膝盖保留一点弯曲。", "另一只脚的脚尖朝前，腿向侧面缓慢抬起一点，骨盆不跟着转、上身不侧倒。", "慢慢收回，先做一侧 6–8 次再换边；不加重量，不做成快速踢腿。"],
+      avoid: "不要甩腿、踢高或用上身侧倒代偿；髋部疼痛或站不稳时停止。",
       media: {
-        src: "exercise-media/3672-fNGumX0.gif", poster: "exercise-media/3672-fNGumX0.jpg",
-        alt: "交替弓步动作路线示范", attribution: "© Gym visual · ExerciseDB", attributionUrl: "https://gymvisual.com/",
-        sourceUrl: "https://github.com/MrZaKaRiA/exercises-dataset/blob/main/videos/3672-fNGumX0.gif",
-        approximate: true, note: "动图弓步较深，热身只迈小步、浅屈膝。",
+        src: "exercise-media/1427-mQ1tBXn.gif", poster: "exercise-media/1427-mQ1tBXn.jpg",
+        alt: "站姿侧抬腿动作示范", attribution: "© Gym visual · ExerciseDB", attributionUrl: "https://gymvisual.com/",
+        sourceUrl: "https://github.com/MrZaKaRiA/exercises-dataset/blob/main/videos/1427-mQ1tBXn.gif",
       },
     },
     {
@@ -291,14 +310,14 @@
   const workoutWarmupPlans = {
     push: ["chest-opening", "shoulder-rotation", "wrist-circles"],
     pull: ["standing-archer", "shoulder-rotation", "wrist-circles"],
-    legs: ["ankle-circles", "leg-squat", "leg-curl"],
+    legs: ["leg-squat", "hip-abduction", "calf-raise"],
     shoulder: ["chest-opening", "standing-archer", "shoulder-rotation"],
     fullbody: ["leg-squat", "chest-opening", "standing-archer"],
     matFlow1: ["ankle-circles", "leg-squat", "leg-curl"],
-    matFlow2: ["pelvic-tilt", "standing-archer", "wrist-circles"],
+    matFlow2: ["hip-abduction", "standing-archer", "wrist-circles"],
     matFlow3: ["chest-opening", "shoulder-rotation", "ankle-circles"],
     matFlow4: ["ankle-circles", "leg-curl", "calf-raise"],
-    matFlow5: ["ankle-circles", "pelvic-tilt"],
+    matFlow5: ["ankle-circles", "calf-raise"],
   };
 
   function getWorkoutWarmups(workout = {}, options = {}) {

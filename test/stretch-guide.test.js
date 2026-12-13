@@ -2,13 +2,36 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const fs = require("node:fs");
 const path = require("node:path");
+const { createHash } = require("node:crypto");
 const { getWorkoutStretches, getAllStretches, getWarmups, getWorkoutWarmups, getHoldSeconds } = require("../stretch-guide.js");
 
 const workout = (...names) => ({ exercises: names.map((name) => ({ name })) });
 
+test("reviewed no-floor GIFs stay matched to their provenance and Thursday warmups differ from stretches", () => {
+  const warmups = getWorkoutWarmups({ key: "legs" }, { mediaEnabled: true });
+  const stretches = getWorkoutStretches({ key: "legs" }, { mediaEnabled: true });
+  assert.equal(new Set([...warmups, ...stretches].map(item => item.media.src)).size, 6);
+  for (const [filename, items, key] of [
+    ["warmup-media-sources.json", getWarmups({ mediaEnabled: true }), "warmupId"],
+    ["stretch-media-sources.json", getAllStretches({ mediaEnabled: true }), "stretchId"],
+  ]) {
+    const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "exercise-media", filename)));
+    for (const item of items) {
+      assert.doesNotMatch(item.media.src, /1564-tFGKm99|1548-xGgAGPm|1585-0mB6wHO|1271-Uto7l43|3672-fNGumX0/);
+      const source = manifest.assets.find(asset => asset[key] === item.id);
+      assert.equal(path.basename(item.media.src), source.gif);
+      assert.equal(item.title, source.title);
+      const gif = fs.readFileSync(path.join(__dirname, "..", item.media.src));
+      assert.equal(createHash("sha256").update(gif).digest("hex"), source.gifSha256);
+      assert.equal(gif.readUInt16LE(6), 180);
+      assert.equal(gif.readUInt16LE(8), 180);
+    }
+  }
+});
+
 test("general warmups label suitable training areas and keep their media and data separate from daily stretches", () => {
   const items = getWarmups({ mediaEnabled: true });
-  assert.deepEqual(items.map(item => item.title), ["动态扩胸", "轻哑铃肩外旋", "徒手小幅蹲起", "站姿提踵", "扶稳踝绕环", "站姿弓箭转体", "手腕绕环", "站姿单腿屈膝", "交替浅弓步", "站姿骨盆前后倾"]);
+  assert.deepEqual(items.map(item => item.title), ["动态扩胸", "轻哑铃肩外旋", "徒手小幅蹲起", "站姿提踵", "扶稳踝绕环", "站姿弓箭转体", "手腕绕环", "站姿单腿屈膝", "站姿侧抬腿", "站姿骨盆前后倾"]);
   assert.deepEqual(items[0].suitableFor, ["练胸前", "练肩前"]);
   assert.deepEqual(items[1].suitableFor, ["练胸前", "练背前", "练肩前"]);
   for (const item of items) {
@@ -36,7 +59,7 @@ test("general warmups label suitable training areas and keep their media and dat
 test("warmups select the current day's regions, skip recovery and return independent data", () => {
   assert.deepEqual(getWorkoutWarmups({ key: "push" }).map(item => item.id), ["chest-opening", "shoulder-rotation", "wrist-circles"]);
   assert.deepEqual(getWorkoutWarmups({ key: "pull" }).map(item => item.id), ["standing-archer", "shoulder-rotation", "wrist-circles"]);
-  assert.deepEqual(getWorkoutWarmups({ key: "legs" }).map(item => item.id), ["ankle-circles", "leg-squat", "leg-curl"]);
+  assert.deepEqual(getWorkoutWarmups({ key: "legs" }).map(item => item.id), ["leg-squat", "hip-abduction", "calf-raise"]);
   assert.deepEqual(getWorkoutWarmups({ key: "legs", type: "recovery" }), []);
   assert.deepEqual(getWorkoutWarmups({ key: "toString" }), []);
   assert.deepEqual(getWorkoutWarmups(), []);
@@ -63,22 +86,28 @@ test("all twelve stretches have distinct local demonstrations, reduced-motion po
     const poster = fs.readFileSync(path.join(__dirname, "..", item.media.poster));
     assert.match(gif.subarray(0, 6).toString(), /^GIF8[79]a$/);
     assert.equal(poster.readUInt16BE(0), 0xffd8);
-    assert.match(item.media.attribution, /Gym visual/);
-    assert.match(item.media.sourceUrl, /MrZaKaRiA\/exercises-dataset\/blob\/main\/videos\//);
+    if (["quads", "hamstrings", "chestFront", "hipFlexor"].includes(item.id)) {
+      assert.match(item.media.attribution, /原创动作示意/);
+      assert.ok(fs.existsSync(path.join(__dirname, "..", item.media.sourceUrl.split("#")[0])));
+      assert.match(item.media.attributionUrl, /^https:\/\//);
+    } else {
+      assert.match(item.media.attribution, /Gym visual/);
+      assert.match(item.media.sourceUrl, /^https:\/\/github\.com\/MrZaKaRiA\/exercises-dataset\/blob\/main\/videos\//);
+    }
   }
 });
 
-test("stretches need no floor or mat and retain the two seated chair stretches", () => {
+test("stretches need no floor or mat, with standing leg stretches and a seated glute stretch", () => {
   const items = getAllStretches({ mediaEnabled: true });
   assert.doesNotMatch(items.map(item => [item.title, item.cue, ...item.steps].join(" ")).join(" "), /躺|侧卧|仰卧|俯卧|跪|瑜伽垫|防滑垫/);
   const back = items.find(item => item.id === "back");
   const quads = items.find(item => item.id === "quads");
   assert.match(back.steps[0], /站稳/);
   assert.equal(back.media.src, "exercise-media/1365-GSDioYu.gif");
-  assert.match(quads.steps[0], /椅背/);
-  assert.match(quads.media.sourceUrl, /1564-tFGKm99/);
-  assert.ok(items.every(item => !/1346-f38OEuO|0613-BWnJR72/.test(item.media.src)));
-  assert.deepEqual(items.filter(item => ["hamstrings", "glutes"].includes(item.id)).map(item => item.title), ["坐姿腿后侧拉伸", "坐姿搭腿拉臀"]);
+  assert.match(quads.steps[0], /固定扶手/);
+  assert.equal(quads.media.src, "exercise-media/standing-quads-motion-v2.gif");
+  assert.ok(items.every(item => !/1346-f38OEuO|0613-BWnJR72|1564-tFGKm99|1548-xGgAGPm|1585-0mB6wHO|1271-Uto7l43/.test(item.media.src)));
+  assert.deepEqual(items.filter(item => ["hamstrings", "glutes"].includes(item.id)).map(item => item.title), ["站姿勾脚拉腿后侧", "坐姿搭腿拉臀"]);
 });
 
 test("stretch media stays off by default and enabled media cannot mutate future results", () => {
@@ -131,4 +160,27 @@ test("unmatched workouts return no invented target and returned instructions are
   const next = getWorkoutStretches(workout("标准俯卧撑"));
   assert.notEqual(next[0].steps[0], "changed");
   assert.notEqual(next[0].title, "changed");
+});
+
+test("warmups and stretches stay standing or seated and never ask for floor contact", () => {
+  const floorCues = /仰卧|平躺|躺下|俯卧|侧卧|趴着|趴地|跪姿|跪地|四点跪|撑地|垫上|瑜伽垫|地面撑|贴垫/;
+  const groups = [
+    ...getWarmups().map(item => [`热身：${item.title}`, item]),
+    ...getAllStretches().map(item => [`拉伸：${item.title}`, item]),
+  ];
+  for (const [label, item] of groups) {
+    // avoid 里的“不要跪地”等否定提醒属于安全说明，不算要求触地。
+    const text = [item.title, item.cue, item.memoryCue, ...item.steps].join(" ");
+    assert.doesNotMatch(text, floorCues, `${label} 不应要求触地姿势`);
+  }
+  const planned = [
+    ...["push", "pull", "legs", "shoulder", "fullbody", "matFlow1", "matFlow2", "matFlow3", "matFlow4", "matFlow5"]
+      .flatMap(key => getWorkoutWarmups({ key })),
+    ...["push", "pull", "legs", "shoulder", "fullbody", "matFlow1", "matFlow2", "matFlow3", "matFlow4", "matFlow5"]
+      .flatMap(key => getWorkoutStretches({ key })),
+  ];
+  for (const item of planned) {
+    assert.ok(item, "每个训练日都应配齐热身或拉伸");
+    assert.doesNotMatch([item.title, item.cue, item.memoryCue, ...item.steps].join(" "), floorCues);
+  }
 });
