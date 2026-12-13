@@ -6238,18 +6238,7 @@ body.has-modal-open {
   .app-tabbar button:active { transform: none; }
 }
 
-/* 2026.12.03 · 统一排版、数字与背景层次。 */
-body {
-  background:
-    radial-gradient(1100px 520px at 18% -8%, rgba(255, 241, 234, 0.9) 0%, rgba(255, 241, 234, 0) 62%),
-    radial-gradient(900px 460px at 100% 0%, rgba(237, 248, 242, 0.7) 0%, rgba(237, 248, 242, 0) 58%),
-    var(--bg);
-}
-
-.hero {
-  background: linear-gradient(155deg, #fffdf9 0%, var(--surface) 48%, #fff7f0 100%);
-}
-
+/* 2026.12.03 · 统一排版与数字。 */
 :where(h1, h2, h3) {
   text-wrap: balance;
 }
@@ -6290,3 +6279,223 @@ body {
   }
 }
 
+/* ==========================================================================
+   2026.12.13 · 视觉改版：简洁扁平
+   配色：浅米·赤陶。纯色不渐变、不发光；顶部主卡为浅米色，深咖色只用于选中状态；
+   赤陶橙只用于主按钮、组次和当天标记；卡片用细边框，几乎不用阴影。
+   本层只覆盖外观，不改结构与交互；需要回退时整段删除即可。
+   ========================================================================== */
+:root {
+  --ink: #2b2622;
+  --on-ink: #ffffff;
+  --on-ink-muted: rgba(255, 255, 255, 0.62);
+  --on-ink-line: rgba(255, 255, 255, 0.14);
+  --accent-solid: #c4552d;
+  --accent: #c4552d;
+  --accent-deep: #a8441f;
+  --accent-soft: #f8e9e1;
+  --card-line: #e6e5e0;
+  --radius-xl: 20px;
+  --hero-bg: #ebe4d8;
+  --on-accent: #ffffff;
+  --accent-text: var(--accent-solid);
+  --hero-accent-text: var(--accent-deep);
+}
+
+body { background: #faf8f4; }
+
+/* —— 主卡：今晚练什么，一眼看清 —— */
+.hero {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-xl);
+  --on-ink: #2b2622;
+  --on-ink-muted: rgba(43, 38, 34, 0.62);
+  --on-ink-line: rgba(43, 38, 34, 0.14);
+  --hero-tab-bg: rgba(43, 38, 34, 0.07);
+  color: var(--on-ink);
+  background: var(--hero-bg);
+  box-shadow: none;
+}
+.hero .version-badge {
+  border: 1px solid var(--on-ink-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--on-ink-muted);
+}
+.hero-copy { display: flex; flex-direction: column; }
+.hero .eyebrow { order: 0; margin-bottom: 4px; color: var(--hero-accent-text); letter-spacing: 0.08em; }
+.hero h1 {
+  order: 1;
+  color: var(--on-ink-muted);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+.hero-current { order: 2; gap: 8px 12px; margin: 20px 0 8px; color: var(--on-ink-muted); }
+.hero-current strong {
+  color: var(--on-ink);
+  font-size: clamp(28px, 4.2vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.hero-current span:not(:empty) {
+  color: var(--on-ink-muted);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.hero .hero-motto { order: 3; margin: 0; color: var(--on-ink-muted); font-size: 14px; }
+.hero .hero-start {
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: var(--accent-solid);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: none;
+}
+.hero-mascot-sprite {
+  width: min(100%, 132px);
+  background-image: url("images/激励图-透明.png");
+  filter: none;
+}
+
+/* 主卡右侧：目标与周历 */
+.hero .profile-calendar-hero {
+  border: 1px solid var(--on-ink-line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.hero .profile-calendar-head h3 { color: var(--on-ink); }
+.hero .profile-calendar-badge small { color: var(--on-ink-muted); }
+.hero .profile-calendar-badge strong { color: var(--on-ink); }
+.hero .goal-tabs { padding: 3px; background: var(--hero-tab-bg, rgba(255, 255, 255, 0.07)); }
+.hero .goal-tabs button { color: var(--on-ink-muted); background: transparent; }
+.hero .goal-tabs button.is-active { background: #fff; color: var(--ink); box-shadow: none; }
+.hero .calendar-day-label { color: var(--on-ink-muted); }
+.hero .calendar-day-dot,
+.hero .calendar-day.is-train .calendar-day-dot,
+.hero .calendar-day.is-recovery .calendar-day-dot {
+  border-color: var(--on-ink-line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--on-ink);
+}
+.hero .calendar-day.is-current .calendar-day-dot {
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+.hero .calendar-day.is-current .calendar-day-label { color: var(--on-ink); }
+.hero :focus-visible { outline-color: var(--hero-accent-text); }
+
+/* —— 内容卡片：白底细边，不靠阴影分层 —— */
+.plan-panel,
+.workout-panel,
+.secondary-section,
+.training-notes-panel {
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-xl);
+  background: #fff;
+  box-shadow: none;
+}
+.workout-panel > .section-head h2 { font-size: clamp(24px, 3vw, 28px); font-weight: 800; }
+
+/* —— 本周训练日：选中日深色 —— */
+.weekly-plan .day-card-shell { border-radius: 16px; }
+.weekly-plan .day-card.is-active .day-card-shell {
+  border-color: var(--ink);
+  background: var(--ink);
+  box-shadow: none;
+}
+.weekly-plan .day-card.is-active .day-card-date-row { border-bottom-color: var(--on-ink-line); }
+.weekly-plan .day-card.is-active .day-card-date-row span,
+.weekly-plan .day-card.is-active .day-card-date-row small { color: var(--on-ink-muted); }
+.weekly-plan .day-card.is-active .day-top strong { color: #fff; }
+.weekly-plan .day-card.is-active p { color: var(--on-ink-muted); }
+.weekly-plan .day-card.is-active .pill { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.weekly-plan .day-card.is-active .day-top .pill { background: var(--accent-solid); color: var(--on-accent); }
+.weekly-plan .day-card.is-active .pill.done { background: var(--green); color: #fff; }
+
+/* —— 今晚训练：步骤、动作标题与组次 —— */
+.workout-panel .stepper-dots button {
+  border: 1px solid var(--card-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--muted);
+  font-weight: 700;
+}
+.workout-panel .stepper-dots button.is-active { border-color: var(--ink); background: var(--ink); color: #fff; }
+.workout-panel .stepper-dots button.is-complete:not(.is-active) {
+  border-color: transparent;
+  background: var(--green-soft);
+  color: var(--green);
+}
+.exercise-stage-number {
+  border: 1px solid var(--card-line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--accent-text);
+  box-shadow: none;
+}
+.workout-panel .exercise-title > strong { font-size: clamp(24px, 3vw, 30px); font-weight: 800; }
+.exercise-prescription {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 6px;
+  color: var(--accent-text);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.exercise-check-card { border-radius: 12px; background: var(--ink); box-shadow: none; }
+.exercise-head-actions .tutorial-link { border-radius: 12px; box-shadow: none; }
+
+.workout-panel .exercise-player-body {
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 28px;
+  padding: 20px;
+  border: 1px solid var(--card-line);
+  border-radius: 16px;
+  background: #fafaf8;
+}
+.workout-panel .exercise-demo { overflow: hidden; border: 1px solid var(--card-line); border-radius: 12px; box-shadow: none; }
+.workout-panel .exercise-demo img { width: 100%; height: 260px; object-fit: contain; }
+
+.workout-panel .step-nav-button { border-radius: 12px; }
+.workout-panel .step-nav-button-primary { border: 0; background: var(--accent-solid); color: var(--on-accent); box-shadow: none; }
+
+/* —— 底部导航：白底细边，选中项深色 —— */
+.app-tabbar {
+  border: 1px solid var(--card-line);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 16px rgba(27, 34, 32, 0.06);
+}
+.app-tabbar button { color: var(--muted); }
+.app-tabbar button.is-active { background: var(--ink); color: #fff; box-shadow: none; }
+
+/* —— 小屏 —— */
+@media (max-width: 760px) {
+  .hero { padding: 24px 18px 18px; }
+  .hero h1 { font-size: 14px; }
+  .hero-current { margin: 14px 0 6px; }
+  .hero-current strong { font-size: 28px; }
+  .hero-mascot-sprite { width: min(100%, 104px); }
+  .plan-panel, .workout-panel, .secondary-section, .training-notes-panel { border-radius: 18px; }
+  .workout-panel .exercise-title > strong { font-size: 26px; }
+  .exercise-prescription { font-size: 16px; }
+  .workout-panel .exercise-player-body { grid-template-columns: 1fr; gap: 16px; padding: 12px; }
+  .workout-panel .exercise-demo img { height: auto; }
+  .workout-panel .exercise-media-kind { width: auto; padding: 2px 8px; border-radius: 999px; font-size: 10px; }
+  .app-tabbar { border-width: 1px 0 0; border-radius: 0; box-shadow: none; }
+}
+@media (max-width: 359px) {
+  .hero-current strong { font-size: 24px; }
+}

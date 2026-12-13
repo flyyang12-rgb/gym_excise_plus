@@ -168,7 +168,7 @@ Get-Content -Raw -LiteralPath edge-functions/api/ai-coach.js | node --input-type
 ## 版本、提交和推送
 
 - `index.html` 引用了带 `?v=` 的 `style.css`、`exercise-guides.js`、`stretch-guide.js` 和 `script.js`。修改哪个资源，就更新对应标识；不要假设它们必须相同。
-- 发布界面版本时同步 `script.js` 的 `APP_VERSION` 与 HTML 的初始版本文字。GitHub 最新提交信息仅更新版本提示，不会代替资源缓存标识。
+- 发布界面版本时同步 `script.js` 的 `APP_VERSION` 与 HTML 的初始版本文字。版本号 `YYYY.MM.DD.N` 的日期部分必须是实际修改当天，同一天多次发版只递增 `N`；资源 `?v=` 也用当天日期前缀。GitHub 最新提交信息仅更新版本提示，不会代替资源缓存标识。
 - 仅文档、测试命令或示例配置更新不需要修改页面版本。
 - 提交前检查工作区和差异，只暂存本次任务文件，保留用户已有修改。核对真实 `.env` 未进入暂存区。
 - 有推送授权时，先确认远端和目标分支。当前常用目标为 `origin/main`；新建分支默认使用 `codex/` 前缀。
